@@ -1,0 +1,9 @@
+project: savantenvs/Celestia
+target: fuzz_starnames
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_starnames/testsuite
+cmds:
+  - cmd: /mayhem/fuzz_starnames
+    libfuzzer: true
+    timeout: 10

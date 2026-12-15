@@ -1,0 +1,9 @@
+project: savantenvs/Celestia
+target: fuzz_cmod
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_cmod/testsuite
+cmds:
+  - cmd: /mayhem/fuzz_cmod
+    libfuzzer: true
+    timeout: 10

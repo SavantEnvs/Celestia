@@ -1,0 +1,84 @@
+# Solar system catalog exercising bodies, moons, frames, rotations, surfaces and locations
+"Testplanet" "Sol"
+{
+	Class "planet"
+	Texture "testplanet.jpg"
+	Radius 6378.14
+	Oblateness 0.0034
+	Color [ 0.85 0.85 1.0 ]
+	Albedo 0.39
+	EllipticalOrbit
+	{
+		Period 1.0000
+		SemiMajorAxis 1.0000
+		Eccentricity 0.0167
+		Inclination 0.0001
+		AscendingNode 348.739
+		LongOfPericenter 102.947
+		MeanLongitude 100.464
+	}
+	UniformRotation
+	{
+		Period 23.9345
+		Inclination 23.4392
+		MeridianAngle 280.147
+	}
+	Atmosphere
+	{
+		Height 60
+		Lower [ 0.43 0.52 0.65 ]
+		Upper [ 0.26 0.47 0.84 ]
+		Sky [ 0.40 0.6 1.0 ]
+		Rayleigh [ 0.001 0.0025 0.006 ]
+		Mie 0.002
+		MieScaleHeight 12
+		CloudHeight 7
+		CloudMap "clouds.png"
+	}
+	Rings { Inner 70000 Outer 140000 Texture "rings.png" }
+}
+
+"Testmoon:Luna" "Sol/Testplanet"
+{
+	Class "moon"
+	Radius 1737.4
+	Mesh "moon.cmod"
+	OrbitFrame { EquatorJ2000 { Center "Sol/Testplanet" } }
+	BodyFrame { TwoVector { Center "Sol/Testplanet/Testmoon" Primary { Axis "x" RelativePosition { Target "Sol/Testplanet" } } Secondary { Axis "y" RelativeVelocity { Target "Sol/Testplanet" } } } }
+	EllipticalOrbit { Period 27.321661 SemiMajorAxis 384400 Eccentricity 0.0554 Inclination 5.16 }
+	FixedRotation { Inclination 6.68 }
+}
+
+ReferencePoint "Testbary" "Sol"
+{
+	CustomOrbit "vsop87-mars"
+	Visible true
+}
+
+Modify "Testplanet" "Sol"
+{
+	SpecularColor [ 0.8 0.8 0.85 ]
+	SpecularPower 25.0
+}
+
+AltSurface "Limit of Knowledge" "Sol/Testplanet"
+{
+	Texture "lok.jpg"
+}
+
+Location "Test Crater" "Sol/Testmoon"
+{
+	LongLat [ 20.2 -30.5 0 ]
+	Size 100
+	Type "CR"
+}
+
+"Probe" "Sol"
+{
+	Class "spacecraft"
+	Radius 0.002
+	Timeline [
+		{ Beginning "2000 01 01" Ending "2001 01 01" OrbitFrame { EclipticJ2000 { Center "Sol" } } SampledTrajectory { Source "probe.xyzv" } FixedRotation { } }
+		{ Ending 2460000.5 ScriptedOrbit { Module "orbits" Function "circle" } }
+	]
+}

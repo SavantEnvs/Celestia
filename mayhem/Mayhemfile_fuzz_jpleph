@@ -1,0 +1,9 @@
+project: savantenvs/Celestia
+target: fuzz_jpleph
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_jpleph/testsuite
+cmds:
+  - cmd: /mayhem/fuzz_jpleph
+    libfuzzer: true
+    timeout: 10
