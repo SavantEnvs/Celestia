@@ -1,0 +1,36 @@
+# Star catalog exercising orbits, rotations, barycenters and replace/modify dispositions
+Barycenter 100000 "Test Barycenter"
+{
+	RA 101.287
+	Dec -16.716
+	Distance 8.6
+}
+100001 "Alpha Test:ALF Tst"
+{
+	OrbitBarycenter 100000
+	SpectralType "A1V"
+	AppMag -1.44
+	EllipticalOrbit { Period 50.09 SemiMajorAxis 19.8 Eccentricity 0.59 Inclination 136.5 AscendingNode 44.6 ArgOfPericenter 147.3 MeanAnomaly 0 }
+	UniformRotation { Period 12 Inclination 10 }
+	Radius 1200000
+	Texture "astar.jpg"
+}
+Star 100002 "Beta Test"
+{
+	OrbitBarycenter 100000
+	SpectralType "DA2"
+	AbsMag 11.18
+	EllipticalOrbit { Period 50.09 SemiMajorAxis 19.8 Eccentricity 0.59 }
+}
+Modify 100001
+{
+	SpectralType "K5III"
+	RA 101.3
+	Dec -16.7
+	Distance 8.61
+}
+Star "Lonely"
+{
+	RA 12.5 Dec 45.0 Distance 120 SpectralType "M3.5Ve" AppMag 9.5
+	InfoURL "https://example.invalid/"
+}
